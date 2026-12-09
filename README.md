@@ -6,7 +6,9 @@ Password generator powered by pseudo-organic tissue.
 
 <img src="docs/demo.webp" width="600" alt="A low-poly fruit fly at a desk typing a password on a small monitor, with snacks beside the keyboard" />
 
-Password security comes from a 256-bit seed from `crypto.getRandomValues`. The fly is there for morale.
+Password security comes from a 256-bit seed from `crypto.getRandomValues`.
+
+The fly is there for morale.
 
 ## Run it
 

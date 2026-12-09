@@ -70,6 +70,8 @@ export const PasswordCard = () => {
   const symbols = useSession((s) => s.symbols);
   const setLength = useSession((s) => s.setLength);
   const setSymbols = useSession((s) => s.setSymbols);
+  const stale = useSession((s) => s.stale);
+  const work = useSession((s) => s.work);
   const { t } = useTranslation();
   const [copied, setCopied] = useState<'ok' | 'failed' | null>(null);
   const timer = useRef(0);
@@ -87,6 +89,7 @@ export const PasswordCard = () => {
     timer.current = window.setTimeout(() => setCopied(null), 2000);
   };
 
+  const pending = stale && phase === 'done' && !copied;
   const churning = phase === 'churn';
   const waiting = phase === 'idle' || (phase === 'busy' && !pw);
   const message =
@@ -125,13 +128,18 @@ export const PasswordCard = () => {
         <button
           type="button"
           id="copyBtn"
-          onClick={copy}
-          className={`btn mr-1.25 mb-1.25 grid place-items-center outline-magenta ${copied === 'ok' ? 'bg-hi' : ''} ${copied === 'failed' ? 'border-danger text-danger' : ''}`}
+          onClick={pending ? work : copy}
+          className={`btn mr-1.25 mb-1.25 grid place-items-center outline-magenta ${copied === 'ok' || pending ? 'bg-hi' : ''} ${copied === 'failed' ? 'border-danger text-danger' : ''}`}
         >
           <span
-            className={`col-start-1 row-start-1 ${copied ? 'invisible' : ''}`}
+            className={`col-start-1 row-start-1 ${copied || pending ? 'invisible' : ''}`}
           >
             {t(($) => $.copy)}
+          </span>
+          <span
+            className={`col-start-1 row-start-1 ${pending ? '' : 'invisible'}`}
+          >
+            {t(($) => $.work)}
           </span>
           {copied && <span className="col-start-1 row-start-1">{message}</span>}
         </button>
