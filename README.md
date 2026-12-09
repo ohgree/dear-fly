@@ -8,7 +8,7 @@ Password generator powered by pseudo-organic tissue.
 
 Password security comes from a 256-bit seed from `crypto.getRandomValues`.
 
-The fly is there for morale.
+The fly is just there for morale.
 
 ## Run it
 
