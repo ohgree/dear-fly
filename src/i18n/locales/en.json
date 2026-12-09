@@ -45,7 +45,7 @@
   "step1": "Your browser draws a 256-bit seed and the stimulus timing with <code>crypto.getRandomValues</code>.",
   "step2": "The taste neurons the chosen snacks would hit are driven at 150 Hz, and spikes spread through {{n}} neurons and {{e}} connections for 0.5 seconds. Motor and descending neuron spikes drive the typing, so the more of them fire, the more frantic the fly gets. The animation plays 6 times slower than real time.",
   "step3": "The seed and the full spike record are hashed with SHA-256 to pick each character.",
-  "note1": "The seed from step 1 is all that keeps the password secure. The fly changes the result and adds nothing to its security. He is there for morale. Nothing is sent to a server. Use the password at your own risk.",
+  "note1": "The seed from step 1 is all that keeps the password secure. The fly changes the result and adds nothing to its security. He is there for morale. Nothing is sent to a server, but use the password at your own risk.",
   "note2": "This circuit keeps only the neurons that fired at least once for any snack mix in the whole-brain simulation of about 139,000 neurons, leaving out the runaway runs. On whole-brain runs it was not built from, {{share}} of spikes fell inside it, and given the same stimulus its spike counts per neuron correlated with the whole brain's at {{corr}} or higher.",
   "statsTitle": "Last run",
   "spikes": "Spikes",
