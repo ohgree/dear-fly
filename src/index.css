@@ -145,6 +145,10 @@
     border-radius: 4px;
     background: var(--color-bone);
     box-shadow: var(--shadow-hard-sm);
+    transition: box-shadow 75ms;
+  }
+  .range:active::-webkit-slider-thumb {
+    box-shadow: var(--shadow-pressed);
   }
   .range::-moz-range-track {
     height: 8px;
@@ -164,6 +168,10 @@
     border-radius: 4px;
     background: var(--color-bone);
     box-shadow: var(--shadow-hard-sm);
+    transition: box-shadow 75ms;
+  }
+  .range:active::-moz-range-thumb {
+    box-shadow: var(--shadow-pressed);
   }
   .range:focus-visible {
     outline-offset: 0;
