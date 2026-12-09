@@ -1,0 +1,20 @@
+{
+  "semi": true,
+  "singleQuote": true,
+  "tabWidth": 2,
+  "trailingComma": "es5",
+  "printWidth": 80,
+  "sortImports": {
+    "order": "asc",
+    "ignoreCase": true,
+    "newlinesBetween": false,
+    "groups": ["builtin", "external", "alias", "parent", "sibling", "index"],
+    "customGroups": [
+      {
+        "groupName": "alias",
+        "elementNamePattern": ["@/**"]
+      }
+    ]
+  },
+  "ignorePatterns": ["dist", "node_modules", "public", "pnpm-lock.yaml"]
+}

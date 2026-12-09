@@ -1,0 +1,249 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-stage: #8584bd;
+  --color-deep: #61609a;
+  --color-night: #1d1c30;
+  --color-hi: #f4ed36;
+  --color-bone: #f9f5f2;
+  --color-ink: #1a1a1a;
+  --color-danger: #c94245;
+  --color-magenta: #ac4f98;
+  --font-display: 'Archivo', 'Black Han Sans', sans-serif;
+  --font-sans: 'IBM Plex Sans KR', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans KR', monospace;
+  --shadow-hard-sm: 3px 3px 0 var(--color-ink);
+  --shadow-hard: 5px 5px 0 var(--color-ink);
+  --shadow-hard-lg: 8px 8px 0 var(--color-ink);
+  --shadow-pressed: 1px 1px 0 var(--color-ink);
+  --animate-bob: bob 0.8s ease-in-out infinite alternate;
+  --animate-late-in: late-in 150ms both;
+  --animate-late-out: late-out 150ms both;
+
+  @keyframes late-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  @keyframes late-out {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  @keyframes shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: 0 0;
+    }
+  }
+  @keyframes bob {
+    from {
+      translate: 0 0;
+    }
+    to {
+      translate: 0 -6px;
+    }
+  }
+  --breakpoint-desk: 56.3125rem;
+}
+
+@utility btn {
+  @apply min-h-11 cursor-pointer rounded-sm border-[3px] border-ink bg-bone px-3 py-2 text-[13px] font-bold tracking-wider text-black uppercase shadow-hard transition-[translate,box-shadow] duration-75 hover:bg-hi active:translate-1 active:shadow-pressed desk:px-5 desk:py-2.5 desk:text-[15px];
+}
+
+@utility link {
+  @apply min-h-11 cursor-pointer rounded-none border-0 bg-transparent py-3.75 font-mono text-[13px] leading-none font-semibold tracking-[0.04em] text-ink underline underline-offset-4;
+}
+
+@utility type-micro {
+  @apply m-0 font-mono text-[13px] leading-[1.4] font-normal;
+}
+
+@utility type-display {
+  @apply font-display font-black font-stretch-125% [font-synthesis:none] tracking-[0.02em] uppercase;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+    --cx: 50%;
+    --cy: 54%;
+  }
+  @media (min-width: 56.3125rem) {
+    :root {
+      --cx: 63%;
+    }
+  }
+  html,
+  body {
+    margin: 0;
+    background: var(--color-stage);
+    color: var(--color-bone);
+  }
+  body {
+    font: 16px/1.5 var(--font-sans);
+    overflow-x: clip;
+    word-break: keep-all;
+  }
+  * {
+    min-width: 0;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-hi);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .edge-blur {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    backdrop-filter: blur(var(--blur));
+    mask-image: radial-gradient(
+      ellipse 62% 62% at var(--cx) var(--cy),
+      transparent var(--clear),
+      #000 var(--full)
+    );
+  }
+  .range {
+    --p: 14%;
+    appearance: none;
+    width: 140px;
+    height: 44px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+  .range::-webkit-slider-runnable-track {
+    height: 14px;
+    border: 3px solid var(--color-ink);
+    border-radius: 4px;
+    background: linear-gradient(
+      to right,
+      var(--color-hi) var(--p),
+      var(--color-bone) var(--p)
+    );
+  }
+  .range::-webkit-slider-thumb {
+    appearance: none;
+    width: 20px;
+    height: 26px;
+    margin-top: -9px;
+    border: 3px solid var(--color-ink);
+    border-radius: 4px;
+    background: var(--color-bone);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .range::-moz-range-track {
+    height: 8px;
+    border: 3px solid var(--color-ink);
+    border-radius: 4px;
+    background: var(--color-bone);
+  }
+  .range::-moz-range-progress {
+    height: 8px;
+    border-radius: 2px;
+    background: var(--color-hi);
+  }
+  .range::-moz-range-thumb {
+    width: 14px;
+    height: 20px;
+    border: 3px solid var(--color-ink);
+    border-radius: 4px;
+    background: var(--color-bone);
+    box-shadow: var(--shadow-hard-sm);
+  }
+  .range:focus-visible {
+    outline-offset: 0;
+  }
+  .check {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    flex: none;
+    width: 26px;
+    height: 26px;
+    margin: 0 4px 4px 0;
+    border: 3px solid var(--color-ink);
+    border-radius: 4px;
+    background: var(--color-bone);
+    box-shadow: var(--shadow-hard-sm);
+    cursor: pointer;
+  }
+  .check::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background-color: #000;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='4.5' stroke-linecap='square'><polyline points='20 6 9 17 4 12'></polyline></svg>")
+      no-repeat center / contain;
+    scale: 0;
+  }
+  .check:checked {
+    background: var(--color-hi);
+  }
+  .check:checked::before {
+    scale: 1;
+  }
+  @media (forced-colors: active) {
+    .check::before {
+      background-color: CanvasText;
+    }
+  }
+  .rich a {
+    color: var(--color-hi);
+  }
+  .rich code {
+    font: 600 0.92em var(--font-mono);
+  }
+}
+
+@layer components {
+  .shimmer {
+    display: inline-block;
+    color: #5d5a66;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .shimmer {
+      color: transparent;
+      background: linear-gradient(90deg, #5d5a66 40%, #c9c6d0 50%, #5d5a66 60%)
+        0 0 / 250% 100%;
+      background-clip: text;
+      animation: shimmer 1.4s linear infinite;
+    }
+  }
+  .tip-outer {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 11px),
+      calc(100% - 17px) calc(100% - 11px),
+      calc(100% - 29px) 100%,
+      calc(100% - 41px) calc(100% - 11px),
+      0 calc(100% - 11px)
+    );
+  }
+  .tip-inner {
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 11px),
+      calc(100% - 15.17px) calc(100% - 11px),
+      calc(100% - 26px) calc(100% - 1.07px),
+      calc(100% - 36.83px) calc(100% - 11px),
+      0 calc(100% - 11px)
+    );
+  }
+}
